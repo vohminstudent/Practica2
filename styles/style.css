@@ -1,0 +1,512 @@
+/* 
+ * Practice 3: CSS Styling with BEM Methodology
+ * Exact match to provided design layout
+ */
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.5;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== HEADER (макет "Avi on") ===== */
+.header {
+    padding: 30px 0;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: center; /* ← ДОБАВЛЕНО: выравнивание по центру */
+}
+
+.header__logo {
+    margin-bottom: 30px;
+}
+
+/* ===== NAVIGATION (простая таблица как в макете) ===== */
+.nav__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.nav__row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.nav__cell {
+    text-align: center;
+    flex: 1; /* ← ДОБАВЛЕНО: равная ширина для всех ячеек */
+    max-width: 120px; /* ← ДОБАВЛЕНО: ограничиваем максимальную ширину */
+}
+
+.nav__link {
+    color: #333;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    display: block; /* ← ИЗМЕНЕНО: было inline-block, стало block */
+    width: 100%; /* ← ДОБАВЛЕНО: занимает всю ширину ячейки */
+    text-align: center;
+}
+
+.nav__link:hover {
+    color: #2c5530;
+}
+
+/* ===== КНОПКИ С HOVER ЭФФЕКТАМИ ===== */
+.hero__button {
+    display: inline-block;
+    background-color: #2c5530;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 30px;
+    transition: background-color 0.2s; /* ← ДОБАВЛЕНО */
+}
+
+.hero__button:hover {
+    background-color: #1e3a22; /* ← ДОБАВЛЕНО: темнее при наведении */
+}
+
+.products__button {
+    display: inline-block;
+    border: 1px solid #2c5530;
+    color: #2c5530;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s; /* ← ДОБАВЛЕНО */
+}
+
+.products__button:hover {
+    background-color: #2c5530; /* ← ДОБАВЛЕНО */
+    color: white; /* ← ДОБАВЛЕНО */
+}
+
+.about__button {
+    display: inline-block;
+    background-color: #2c5530;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: background-color 0.2s; /* ← ДОБАВЛЕНО */
+}
+
+.about__button:hover {
+    background-color: #1e3a22; /* ← ДОБАВЛЕНО: темнее при наведении */
+}
+
+/* Кнопки в формах */
+.newsletter__button {
+    background-color: #2c5530;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s; /* ← ДОБАВЛЕНО */
+}
+
+.newsletter__button:hover {
+    background-color: #1e3a22; /* ← ДОБАВЛЕНО: темнее при наведении */
+}
+
+.footer__button {
+    background-color: #2c5530;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s; /* ← ДОБАВЛЕНО */
+}
+
+.footer__button:hover {
+    background-color: #00a919; /* ← ДОБАВЛЕНО: темнее при наведении */
+}
+
+/* ===== NAVIGATION (простая таблица как в макете) ===== */
+.nav__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.nav__row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 40px;
+}
+
+.nav__link {
+    color: #333;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.nav__link:hover {
+    color: #2c5530;
+}
+
+/* ===== HERO SECTION (как в макете) ===== */
+.hero {
+    padding: 80px 0;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #061f4a; /* ← ДОБАВЛЕНО: фон цвета #061f4a */
+}
+
+.hero__title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    max-width: 800px;
+    margin-bottom: 30px;
+    color: white; /* ← ИЗМЕНЕНО: был #333, стал white для контраста */
+}
+
+.hero__description {
+    font-size: 18px;
+    max-width: 600px;
+    color: rgba(255, 255, 255, 0.9); /* ← ИЗМЕНЕНО: был #666, стал полупрозрачный белый */
+}
+.hero__button {
+    display: inline-block;
+    background-color: transparent; /* ← ИЗМЕНЕНО: был #2c5530, стал прозрачный */
+    color: white; /* ← ИЗМЕНЕНО: оставляем белый */
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 30px;
+    border: 1px solid #424242; /* ← ДОБАВЛЕНО: border dark (#424242) */
+    transition: all 0.2s;
+}
+
+.hero__button:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* ← ИЗМЕНЕНО: был #1e3a22, стал полупрозрачный белый */
+    border-color: white; /* ← ДОБАВЛЕНО: при наведении белая граница */
+}
+/* ===== FEATURES SECTION ===== */
+.features {
+    padding: 60px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.features__title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+.features__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    padding: 0;
+}
+
+.feature-card__title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.feature-card__text {
+    font-size: 16px;
+    color: #666;
+}
+
+/* ===== PRODUCTS SECTION ===== */
+.products {
+    padding: 60px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.products__title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    max-width: 800px;
+}
+
+/* Grid для "New ceramics" - 4 колонки */
+.products--new .products__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Grid для "Our popular products" - 3 колонки, первая больше */
+.products--popular .products__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.product-card {
+    text-align: left;
+}
+
+.product-card__image {
+    height: 200px;
+    background-color: #f5f5f5;
+    margin-bottom: 15px;
+}
+
+.product-card__title {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.product-card__price {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+.products__button {
+    display: inline-block;
+    border: 1px solid #2c5530;
+    color: #2c5530;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ===== NEWSLETTER SECTION ===== */
+.newsletter {
+    padding: 60px 0;
+    border-bottom: 1px solid #e0e0e0;
+    background-color: #f8f9fa;
+}
+
+.newsletter__title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+.newsletter__description {
+    font-size: 18px;
+    max-width: 600px;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.newsletter__form {
+    display: flex;
+    gap: 10px;
+    max-width: 500px;
+}
+
+.newsletter__input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.newsletter__button {
+    background-color: #061f4a;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about {
+    padding: 60px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.about__title {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    max-width: 800px;
+}
+
+.about__text {
+    font-size: 18px;
+    max-width: 800px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.about__button {
+    display: inline-block;
+    background-color: #061f4a;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+/* ===== FOOTER (точная таблица как в макете) ===== */
+.footer {
+    padding: 60px 0 30px;
+    background-color: #061f4a; /* ← ИЗМЕНЕНО: было #fff, стало #2c5530 (dark primary) */
+    color: white; /* ← ДОБАВЛЕНО: белый текст на темном фоне */
+}
+
+.footer__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+    color: white; /* ← ДОБАВЛЕНО: белый текст */
+}
+
+.footer__header {
+    text-align: left;
+    padding: 10px;
+    font-weight: 600;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* ← ИЗМЕНЕНО: прозрачная граница */
+    color: white; /* ← ДОБАВЛЕНО: белый текст */
+}
+
+.footer__cell {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* ← ИЗМЕНЕНО: прозрачная граница */
+    color: white; /* ← ДОБАВЛЕНО: белый текст */
+}
+
+.footer__link {
+    color: rgba(255, 255, 255, 0.9); /* ← ИЗМЕНЕНО: был #333, стал полупрозрачный белый */
+    text-decoration: none;
+}
+
+.footer__link:hover {
+    color: white; /* ← ИЗМЕНЕНО: был #2c5530, стал белый */
+    text-decoration: underline;
+}
+
+.footer__input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3); /* ← ИЗМЕНЕНО: прозрачная граница */
+    background-color: rgba(255, 255, 255, 0.1); /* ← ДОБАВЛЕНО: полупрозрачный фон */
+    color: white; /* ← ДОБАВЛЕНО: белый текст */
+}
+
+.footer__input::placeholder {
+    color: rgba(255, 255, 255, 0.6); /* ← ДОБАВЛЕНО: полупрозрачный placeholder */
+}
+
+.footer__copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3); /* ← ИЗМЕНЕНО: прозрачная граница */
+    color: rgba(255, 255, 255, 0.7); /* ← ИЗМЕНЕНО: полупрозрачный текст */
+    font-size: 14px;
+}
+.footer__button {
+    background-color: white; /* ← ИЗМЕНЕНО: был #2c5530, стал white */
+    color: #061f4a; /* ← ИЗМЕНЕНО: был white, стал #2c5530 */
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.footer__button:hover {
+    background-color: hsl(240, 43%, 69%); /* ← ИЗМЕНЕНО: был #1e3a22, стал #f0f0f0 */
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .features__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .products--new .products__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .products--popular .products__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero__title {
+        font-size: 36px;
+    }
+    
+    .features__title,
+    .products__title,
+    .newsletter__title,
+    .about__title {
+        font-size: 28px;
+    }
+    
+    .nav__row {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .features__grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .products--new .products__grid,
+    .products--popular .products__grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .newsletter__form {
+        flex-direction: column;
+    }
+    
+    .footer__table {
+        display: block;
+    }
+    
+    .footer__header,
+    .footer__cell {
+        display: block;
+        width: 100%;
+        border: none;
+        padding: 8px 0;
+    }
+    
+    .footer__header {
+        font-weight: 700;
+        margin-top: 20px;
+        border-bottom: 1px solid #ddd;
+    }
+}
